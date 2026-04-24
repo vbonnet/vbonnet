@@ -6,7 +6,7 @@ Currently at **Verily (formerly Google Life Sciences)**. Previously **YouTube** 
 12+ years building developer infrastructure. Current focus: making AI coding agents actually useful for
 software development — better tooling, better harnesses, better developer productivity.
 
-[vbonnet.ai](https://vbonnet.ai) · [LinkedIn](https://linkedin.com/in/vbonnet)
+[vbonnet.ai](https://vbonnet.ai) · [LinkedIn](https://linkedin.com/in/valentinbonnet)
 
 ---
 
