@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-sanity:
+    name: Repo sanity checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check files are valid UTF-8 with no merge conflict markers
+        shell: python3 {0}
+        run: |
+          import subprocess, sys
+
+          files = [
+              p
+              for p in subprocess.run(
+                  ["git", "ls-files", "-z"], check=True, capture_output=True
+              ).stdout.decode().split("\0")
+              if p
+          ]
+          errors = []
+          for path in files:
+              with open(path, "rb") as f:
+                  data = f.read()
+              try:
+                  text = data.decode("utf-8")
+              except UnicodeDecodeError as e:
+                  errors.append(f"{path}: not valid UTF-8 ({e})")
+                  continue
+              for n, line in enumerate(text.splitlines(), 1):
+                  if line.startswith(("<<<<<<< ", ">>>>>>> ")):
+                      errors.append(f"{path}:{n}: merge conflict marker")
+          with open("README.md", encoding="utf-8") as f:
+              if not f.read().strip():
+                  errors.append("README.md is empty")
+          for e in errors:
+              print(f"::error::{e}")
+          print(f"Checked {len(files)} files, {len(errors)} problem(s).")
+          sys.exit(1 if errors else 0)
