@@ -1,8 +1,8 @@
 # Valentin Bonnet
 
-**Area Tech Lead | AI Agent Infrastructure | Building the harness, not the agent**
+**AI Agent Infrastructure | Building the harness, not the agent**
 
-Currently at **Verily (formerly Google Life Sciences)**. Previously **YouTube** and **Google** (Boq DevProd).
+Currently at **Sentry**. Previously **Verily** (formerly Google Life Sciences), **Google** (Boq DevProd) and **YouTube**.
 12+ years building developer infrastructure. Current focus: making AI coding agents actually useful for
 software development — better tooling, better harnesses, better developer productivity.
 
