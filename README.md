@@ -2,7 +2,7 @@
 
 **AI Agent Infrastructure | Building the harness, not the agent**
 
-Currently at **Sentry**. Previously **Verily** (formerly Google Life Sciences), **Google** (Boq DevProd) and **YouTube**.
+Member of Technical Staff at **Sentry**. Previously **Verily** (formerly Google Life Sciences), **Google** (Boq DevProd) and **YouTube**.
 12+ years building developer infrastructure. Current focus: making AI coding agents actually useful for
 software development — better tooling, better harnesses, better developer productivity.
 
